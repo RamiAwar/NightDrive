@@ -61,6 +61,10 @@ function create_scene(element_id, orbit_controls=true){
 	window.addEventListener('resize', function(){
 		HEIGHT = window.innerHeight;
 		WIDTH = window.innerWidth;
+		if (typeof SCENE !== 'undefined' && SCENE) {
+			SCENE.WIDTH = WIDTH;
+			SCENE.HEIGHT = HEIGHT;
+		}
 		renderer.setSize(WIDTH, HEIGHT);
 		camera.aspect = WIDTH / HEIGHT;
 		camera.updateProjectionMatrix();

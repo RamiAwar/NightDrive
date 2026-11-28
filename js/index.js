@@ -21,7 +21,10 @@ function init(){
 	GAME = initialize_game();
 
 	// Initialize audio
-	context = new AudioContext();
+	var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+	if (AudioContextClass) {
+		context = new AudioContextClass();
+	}
 
 	// set up SCENE.scene, camera, SCENE.renderer
 	SCENE = create_scene('world', false);
@@ -166,11 +169,11 @@ function touch_input_handler(event) {
 
 	var movement_speed = 0.3;
     // event.preventDefault();
-    
-    var tx = (-1 + (event.touches[0].pageX / SCENE.WIDTH)*2)/movement_speed;
-    var ty = 1 - (event.touches[0].pageY / HEIGHT)*2;
-
-    mouse = {x:tx, y:ty};
+    if (event.touches && event.touches.length > 0) {
+        var tx = (-1 + (event.touches[0].pageX / SCENE.WIDTH)*2)/movement_speed;
+        var ty = 1 - (event.touches[0].pageY / SCENE.HEIGHT)*2;
+        mouse = {x:tx, y:ty};
+    }
 }
 
 

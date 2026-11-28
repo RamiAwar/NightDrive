@@ -106,7 +106,7 @@ function end_game(){
 		}
 
 	}else{ // Cookie does not exist, create for the first time
-		console.log("Set cookie highscore to "+ toString(GAME.distance));
+		console.log("Set cookie highscore to "+ String(GAME.distance));
 		setCookie("highscore", GAME.distance, 100);
 	}
 
